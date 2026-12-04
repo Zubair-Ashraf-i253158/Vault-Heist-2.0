@@ -6,7 +6,7 @@
 
 using namespace std;
 
-// Side panel jo algorithm ki state (order, distances, colors, message) dikhayega
+//Side panel algorithm ki state dikhata hai
 class StatePanel {
 private:
     sf::RectangleShape panelBox;
@@ -17,8 +17,8 @@ private:
     sf::Color textColor;
     sf::Color accentColor;
 
-    // Plain arrays se formatted lines banayega bina STL ke
-    string buildSummaryText(const Graph& g, const SimpleAlgoResult& res) const
+    
+    string buildSummaryText(const Graph& g, const SimpleAlgoResult& res) const//Graph aur algorithm result ki information text mein convert karta hai
     {
         string out = "";
         out += "Status: " + res.message + "\n";
@@ -26,17 +26,26 @@ private:
         out += string("Cycle: ") + (res.hasCycle ? "Yes" : "No") + "\n\n";
 
         out += "Order / Queue / Path:\n";
-        if (res.orderCount == 0) {
+
+        
+        if (res.orderCount == 0)
+        {
             out += "  (none)\n";
         }
-        else {
+        else
+        {
             out += "  ";
-            for (int i = 0; i < res.orderCount; i++) {
+            for (int i = 0; i < res.orderCount; i++)
+            {
                 int vId = res.order[i];
-                if (vId >= 0 && vId < g.vertexCount) {
+
+                
+                if (vId >= 0 && vId < g.vertexCount)
+                {
                     out += g.vertices[vId].label;
                 }
-                else {
+                else
+                {
                     out += to_string(vId);
                 }
                 if (i + 1 < res.orderCount) out += " -> ";
@@ -46,8 +55,12 @@ private:
 
         out += "\nDistances:\n";
         bool anyDist = false;
-        for (int i = 0; i < g.vertexCount; i++) {
-            if (res.dist[i] != -1 && res.dist[i] != GraphAlgorithms::INF) {
+
+        //Sirf valid distances ko summary mein show karta hai
+        for (int i = 0; i < g.vertexCount; i++)
+        {
+            if (res.dist[i] != -1 && res.dist[i] != GraphAlgorithms::INF)
+            {
                 out += "  " + g.vertices[i].label + ": " + to_string(res.dist[i]) + "\n";
                 anyDist = true;
             }
@@ -60,7 +73,7 @@ private:
     }
 
 public:
-    StatePanel(float x = 620.0f, float y = 70.0f, float w = 340.0f, float h = 460.0f)
+    StatePanel(float x = 620.0f, float y = 70.0f, float w = 340.0f, float h = 460.0f)//Panel ki position aur size set karta hai
     {
         position = sf::Vector2f(x, y);
         size = sf::Vector2f(w, h);
@@ -69,6 +82,7 @@ public:
         textColor = sf::Color(235, 240, 248);
         accentColor = sf::Color(90, 200, 160);
 
+        
         panelBox.setPosition(position);
         panelBox.setSize(size);
         panelBox.setFillColor(bgColor);
@@ -76,7 +90,7 @@ public:
         panelBox.setOutlineThickness(2.0f);
     }
 
-    void setBounds(float x, float y, float w, float h)
+    void setBounds(float x, float y, float w, float h)//Panel ki position aur size update karta hai
     {
         position = sf::Vector2f(x, y);
         size = sf::Vector2f(w, h);
@@ -85,10 +99,11 @@ public:
     }
 
     void draw(sf::RenderWindow& window, const sf::Font& font,
-        const Graph& g, const SimpleAlgoResult& res)
+        const Graph& g, const SimpleAlgoResult& res)//Panel par algorithm ki state draw karta hai
     {
         window.draw(panelBox);
 
+        
         sf::Text titleText;
         titleText.setFont(font);
         titleText.setString("ALGORITHM STATE");
@@ -97,6 +112,7 @@ public:
         titleText.setPosition(sf::Vector2f(position.x + 14.0f, position.y + 12.0f));
         window.draw(titleText);
 
+       
         sf::Text bodyText;
         bodyText.setFont(font);
         bodyText.setString(buildSummaryText(g, res));

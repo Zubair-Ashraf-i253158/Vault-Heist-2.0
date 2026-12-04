@@ -3,7 +3,7 @@
 
 using namespace std;
 
-// A district in the city (vertex)
+
 struct Vertex {
     int id;
     string label;
@@ -11,7 +11,7 @@ struct Vertex {
     float y;
 };
 
-// A street between two districts (edge)
+
 struct Edge {
     int id;
     int from;
@@ -21,7 +21,7 @@ struct Edge {
     bool directed;
 };
 
-// Neighbor node inside a plain linked list for each vertex
+
 struct AdjNode {
     int to;
     int edgeId;
