@@ -51,12 +51,12 @@ public:
     {
         nodeRadius = radius;
         neutralNodeColor = sf::Color::Black;
-        visitedNodeColor = sf::Color::Green;
+        visitedNodeColor = sf::Color(255,80,80);
         cutNodeColor = sf::Color(215, 75, 75);
         edgeColor = sf::Color(150, 165, 185);
         chosenEdgeColor = sf::Color(85, 215, 120);
         labelColor = sf::Color(245, 248, 252);
-        weightColor = sf::Color::Red;
+        weightColor = sf::Color::White;
     }
 
     void drawGraph(sf::RenderWindow& window, const sf::Font& font,

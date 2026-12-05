@@ -102,7 +102,7 @@ int main()
     sf::Texture backgroundTexture;
     sf::Sprite background;
 
-    if (backgroundTexture.loadFromFile("assets/backk.png")) {
+    if (backgroundTexture.loadFromFile("assests/backk.png")) {
         background.setTexture(backgroundTexture);
 
         background.setScale(
@@ -113,6 +113,44 @@ int main()
     else {
         cout << "Background not loaded!" << endl;
     }
+
+    sf::Texture campaignTexture;
+    sf::Sprite campaignBackground;
+
+    if (!campaignTexture.loadFromFile("assests/Heist.jpg"))
+    {
+        cout << "Campaign background not loaded!" << endl;
+    }
+    else
+    {
+        cout << "Campaign background loaded!" << endl;
+    }
+
+    campaignBackground.setTexture(campaignTexture);
+
+    campaignBackground.setScale(
+        1000.0f / campaignTexture.getSize().x,
+        600.0f / campaignTexture.getSize().y
+    );
+
+    sf::Texture gameTexture;
+    sf::Sprite gameBackground;
+
+    if (!gameTexture.loadFromFile("assests/back1.jpg"))
+    {
+        cout << "Game background not loaded!" << endl;
+    }
+    else
+    {
+        cout << "Game background loaded!" << endl;
+    }
+
+    gameBackground.setTexture(gameTexture);
+
+    gameBackground.setScale(
+        1000.0f / gameTexture.getSize().x,
+        600.0f / gameTexture.getSize().y
+    );
 
     UIManager ui;
     Renderer renderer;
@@ -207,16 +245,21 @@ int main()
         }
 
         window.clear(sf::Color(16, 20, 28));
-        window.draw(background);
-
+        
         if (ui.getScreenMode() == 0) {
+            window.draw(background);
             ui.drawMainMenu(window, font);
+            
+
         }
         else if (ui.getScreenMode() == 1) {
+            window.draw(campaignBackground);
             ui.drawCampaignMap(window, font);
+            
         }
         else if (ui.getScreenMode() == 2) {
             //Draw the top mission info bar
+            window.draw(gameBackground);
             string headerStr = "" + currentLevel.code + " " + currentLevel.title +
                 " (" + currentLevel.algoName + ")    Mistakes: " + to_string(mistakes);
             sf::Text topText;

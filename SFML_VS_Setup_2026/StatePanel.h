@@ -78,7 +78,7 @@ public:
     {
         position = sf::Vector2f(x, y);
         size = sf::Vector2f(w, h);
-        bgColor = sf::Color::Black;
+        bgColor = sf::Color(45, 45, 45);
         borderColor = sf::Color(255, 120, 120);
         textColor = sf::Color(235, 240, 248);
         accentColor = sf::Color(90, 200, 160);

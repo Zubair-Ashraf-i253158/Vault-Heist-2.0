@@ -155,9 +155,9 @@ public:
         sub.setPosition(sf::Vector2f(235.0f, 155.0f));
         window.draw(sub);
 
-        drawButton(window, font, startBtnBounds, "START CAMPAIGN", sf::Color::Black);
-        drawButton(window, font, guideBtnBounds, "INSTRUCTIONS", sf::Color::Black);
-        drawButton(window, font, exitBtnBounds, "EXIT", sf::Color::Black);
+        drawButton(window, font, startBtnBounds, "START CAMPAIGN", sf::Color::Transparent);
+        drawButton(window, font, guideBtnBounds, "INSTRUCTIONS", sf::Color::Transparent);
+        drawButton(window, font, exitBtnBounds, "EXIT", sf::Color::Transparent);
 
         if (showGuideBox) {
             sf::RectangleShape box(sf::Vector2f(640.0f, 95.0f));
@@ -183,7 +183,8 @@ public:
         header.setFont(font);
         header.setString("     CAMPAIGN MAP  \n5 ACTS  10 MISSIONS");
         header.setCharacterSize(28);
-        header.setFillColor(sf::Color(255, 120, 120));
+        header.setFillColor(sf::Color::Red);
+		header.setStyle(sf::Text::Bold);
         header.setPosition(sf::Vector2f(350.0f, 25.0f));
         window.draw(header);
 
@@ -193,7 +194,7 @@ public:
 
             sf::RectangleShape card(sf::Vector2f(levelCardBounds[i].width, levelCardBounds[i].height));
             card.setPosition(sf::Vector2f(levelCardBounds[i].left, levelCardBounds[i].top));
-            card.setFillColor(levelCompleted[i] ? sf::Color::Magenta : sf::Color::Black);
+            card.setFillColor(levelCompleted[i] ? sf::Color::Magenta : sf::Color(80,80,80));
             card.setOutlineColor(levelCompleted[i] ? sf::Color::White : sf::Color(255,120,120));
             card.setOutlineThickness(2.0f);
             window.draw(card);

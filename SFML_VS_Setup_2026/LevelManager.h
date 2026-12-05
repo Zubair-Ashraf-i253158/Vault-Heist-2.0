@@ -203,7 +203,7 @@ public:
             //Level 5.1
             outLevel.act = 5;
             outLevel.code = "5.1";
-            outLevel.title = "Find the Weak Point";
+            outLevel.title = "Find Weak Point";
             outLevel.algoName = "Bridges and Articulation";
             outLevel.instruction = "Find critical choke point streets and districts in the city.";
             outLevel.referenceValue = 2;
