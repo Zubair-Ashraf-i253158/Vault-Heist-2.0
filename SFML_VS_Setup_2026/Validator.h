@@ -5,15 +5,15 @@
 
 using namespace std;
 
-// Har validation check ka simple result
+
 struct ValidationCheck {
-    bool passed;        // true agar check pass hua
-    string reason;      // short explanation
+    bool passed;        //true agar check pass hua
+    string reason;      //short explanation
 };
 
 class Validator {
 public:
-    // Helper: do vertices ke darmiyan street ka weight dhoonday ga
+    //do vertices ke darmiyan street ka weight dhoonday ga
     static int getEdgeWeight(const Graph& g, int from, int to)
     {
         for (int i = 0; i < g.edgeCount; i++) {
@@ -27,7 +27,7 @@ public:
         return -1;
     }
 
-    // Shortest path aur total cost check karega (start se target tak)
+    //Shortest path aur total cost check karega start se target tak
     static ValidationCheck checkShortestPath(const Graph& g, const SimpleAlgoResult& res,
         int start, int target, int expectedCost)
     {
@@ -47,7 +47,7 @@ public:
             return out;
         }
 
-        // Parent links follow karke start tak pohnchne aur cost sum check karega
+        //Parent links follow karke start tak aur cost sum check karega
         int sum = 0;
         int cur = target;
         int steps = 0;
@@ -77,7 +77,7 @@ public:
         return out;
     }
 
-    // MST check karega (connected graph ke liye V - 1 edges aur expected weight)
+    //MST check karega connected graph ke liye V-1 edge
     static ValidationCheck checkMST(const Graph& g, const SimpleAlgoResult& res, int expectedWeight)
     {
         ValidationCheck out;
@@ -88,7 +88,7 @@ public:
             return out;
         }
         if (g.vertexCount > 0 && res.chosenEdgeCount != g.vertexCount - 1) {
-            out.reason = "MST must have V - 1 edges";
+            out.reason = "MST must have V-1 edges";
             return out;
         }
         if (res.resultValue != expectedWeight) {
@@ -101,7 +101,7 @@ public:
         return out;
     }
 
-    // Topological order check karega: har edge (u -> v) mein u, v se pehle aana chahiye
+    //Topological order har edge u v mein u v se pehle aana chahiye
     static ValidationCheck checkTopoOrder(const Graph& g, const SimpleAlgoResult& res)
     {
         ValidationCheck out;
@@ -126,7 +126,7 @@ public:
             int u = g.edges[i].from;
             int v = g.edges[i].to;
             if (pos[u] == -1 || pos[v] == -1 || pos[u] >= pos[v]) {
-                out.reason = "Topological order violates directed edge u -> v";
+                out.reason = "Topological order violates directed edge u to v";
                 return out;
             }
         }
@@ -136,7 +136,7 @@ public:
         return out;
     }
 
-    // Bipartite two-coloring check karega: koi edge same color ke 2 nodes ko na jore
+    //Bipartite two coloring same color ke 2 nodes ko na jooooreyyy
     static ValidationCheck checkBipartiteColoring(const Graph& g, const SimpleAlgoResult& res)
     {
         ValidationCheck out;
@@ -165,7 +165,7 @@ public:
         return out;
     }
 
-    // Max flow value check karega
+    //Max flow value check
     static ValidationCheck checkMaxFlow(const SimpleAlgoResult& res, int expectedFlow)
     {
         ValidationCheck out;

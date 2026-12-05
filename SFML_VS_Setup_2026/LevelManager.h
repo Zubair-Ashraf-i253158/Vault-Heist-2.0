@@ -4,26 +4,27 @@
 
 using namespace std;
 
-// Har level ki poori information store karega
-struct LevelInfo {
-    int act;                // 1 se 5 tak act number
-    int levelNumber;        // 1 se 10 tak level index
-    string code;            // jaise "1.1", "2.1", "5.2"
-    string title;           // mission ka naam
-    string algoName;        // kaunsa algorithm ya concept use hoga
-    string instruction;     // player ko kya karna hai
-    int startVertex;        // shuru ka district ID
-    int targetVertex;       // manzil ka district ID (-1 agar na ho)
-    int referenceValue;     // optimal cost, MST weight, ya max flow
-    bool isRouteLevel;      // true = shortest path route mission, false = non-route mission
-    Graph graph;            // is level ka fixed city graph
+
+struct LevelInfo //Har level ki poori information store karega
+{
+    int act;               
+    int levelNumber;        
+    string code;           
+    string title;          
+    string algoName;        
+    string instruction;    
+    int startVertex;        
+    int targetVertex;       
+    int referenceValue;     
+    bool isRouteLevel;      
+    Graph graph;           
 };
 
 class LevelManager {
 public:
     static const int TOTAL_LEVELS = 10;
 
-    // Kisi bhi level (0 se 9) ko load karega
+    
     static bool loadLevel(int index, LevelInfo& outLevel)
     {
         if (index < 0 || index >= TOTAL_LEVELS) {
@@ -38,12 +39,12 @@ public:
         outLevel.isRouteLevel = false;
 
         if (index == 0) {
-            // Level 1.1: Map the City (Adjacency list, matrix, edge list, degree)
+            //Level 1.1
             outLevel.act = 1;
             outLevel.code = "1.1";
             outLevel.title = "Map the City";
             outLevel.algoName = "Graph Representations";
-            outLevel.instruction = "Inspect Vault (0) and its streets; check degree and neighbors.";
+            outLevel.instruction = "Inspect Vault 0 and its streets check degree and neighbors";
             outLevel.targetVertex = 3;
             outLevel.referenceValue = 2;
 
@@ -58,12 +59,12 @@ public:
             outLevel.graph.addEdge(3, 2, 3, 1, 0, false);
         }
         else if (index == 1) {
-            // Level 1.2: Scout the Districts (BFS, DFS, components, cycle)
+            //Level 1.2
             outLevel.act = 1;
             outLevel.code = "1.2";
             outLevel.title = "Scout the Districts";
-            outLevel.algoName = "BFS & DFS";
-            outLevel.instruction = "Scout districts from Vault (0) and spot cycles or reachable routes.";
+            outLevel.algoName = "BFS and DFS";
+            outLevel.instruction = "Scout districts from Vault 0 and spot cycles or reachable routes.";
             outLevel.targetVertex = 4;
             outLevel.referenceValue = 5;
 
@@ -80,12 +81,12 @@ public:
             outLevel.graph.addEdge(4, 3, 4, 1, 0, false);
         }
         else if (index == 2) {
-            // Level 2.1: Fastest Escape (Dijkstra)
+            //Level 2.1
             outLevel.act = 2;
             outLevel.code = "2.1";
             outLevel.title = "Fastest Escape";
             outLevel.algoName = "Dijkstra";
-            outLevel.instruction = "Find lowest-cost escape route from Vault (0) to Airfield (3).";
+            outLevel.instruction = "Find lowest cost escape route from Vault 0 to Airfield 3";
             outLevel.targetVertex = 3;
             outLevel.referenceValue = 5;
             outLevel.isRouteLevel = true;
@@ -101,12 +102,12 @@ public:
             outLevel.graph.addEdge(3, 2, 3, 1, 0, true);
         }
         else if (index == 3) {
-            // Level 2.2: Toll Trap (Bellman-Ford)
+            //Level 2.2
             outLevel.act = 2;
             outLevel.code = "2.2";
             outLevel.title = "Toll Trap";
             outLevel.algoName = "Bellman-Ford";
-            outLevel.instruction = "Handle negative toll rebates from Vault (0) to Airfield (3).";
+            outLevel.instruction = "Handle negative toll rebates from Vault 0 to Airfield 3";
             outLevel.targetVertex = 3;
             outLevel.referenceValue = 2;
             outLevel.isRouteLevel = true;
@@ -122,12 +123,12 @@ public:
             outLevel.graph.addEdge(3, 0, 2, 6, 0, true);
         }
         else if (index == 4) {
-            // Level 3.1: Build the Tunnel (Kruskal + Union-Find)
+            //Level 3.1
             outLevel.act = 3;
             outLevel.code = "3.1";
             outLevel.title = "Build the Tunnel";
-            outLevel.algoName = "Kruskal + Union-Find";
-            outLevel.instruction = "Connect all districts with minimum total street cost (no cycles).";
+            outLevel.algoName = "Kruskal and UnionFind";
+            outLevel.instruction = "Connect all districts with minimum total street cost no cycles";
             outLevel.referenceValue = 6;
 
             outLevel.graph.addVertex(0, "Vault", 120.0f, 110.0f);
@@ -142,12 +143,12 @@ public:
             outLevel.graph.addEdge(4, 1, 3, 7, 0, false);
         }
         else if (index == 5) {
-            // Level 3.2: Power the District (Prim)
+            //Level 3.2
             outLevel.act = 3;
             outLevel.code = "3.2";
             outLevel.title = "Power the District";
             outLevel.algoName = "Prim";
-            outLevel.instruction = "Grow a minimum spanning tree starting from Vault (0).";
+            outLevel.instruction = "Grow a minimum spanning tree starting from Vault 0";
             outLevel.referenceValue = 7;
 
             outLevel.graph.addVertex(0, "Vault", 120.0f, 120.0f);
@@ -161,12 +162,12 @@ public:
             outLevel.graph.addEdge(3, 2, 3, 5, 0, false);
         }
         else if (index == 6) {
-            // Level 4.1: Schedule the Heist (Kahn Topological Sort)
+            //Level 4.1
             outLevel.act = 4;
             outLevel.code = "4.1";
             outLevel.title = "Schedule the Heist";
             outLevel.algoName = "Kahn Topological Sort";
-            outLevel.instruction = "Order heist steps so every prerequisite happens first.";
+            outLevel.instruction = "Order heist steps so every prerequisite happens first";
             outLevel.referenceValue = 4;
 
             outLevel.graph.addVertex(0, "Plan", 110.0f, 180.0f);
@@ -180,12 +181,12 @@ public:
             outLevel.graph.addEdge(3, 2, 3, 1, 0, true);
         }
         else if (index == 7) {
-            // Level 4.2: Crew Assignment (Bipartite BFS)
+            //Level 4.2
             outLevel.act = 4;
             outLevel.code = "4.2";
             outLevel.title = "Crew Assignment";
             outLevel.algoName = "Bipartite BFS";
-            outLevel.instruction = "Split districts into 2 teams with no same-team street clash.";
+            outLevel.instruction = "Split districts into 2 teams with no same team street clash";
             outLevel.referenceValue = 1;
 
             outLevel.graph.addVertex(0, "Vault", 140.0f, 110.0f);
@@ -199,12 +200,12 @@ public:
             outLevel.graph.addEdge(3, 3, 0, 1, 0, false);
         }
         else if (index == 8) {
-            // Level 5.1: Find the Weak Point (Bridges & Articulation Points)
+            //Level 5.1
             outLevel.act = 5;
             outLevel.code = "5.1";
             outLevel.title = "Find the Weak Point";
-            outLevel.algoName = "Bridges & Articulation";
-            outLevel.instruction = "Find critical choke-point streets and districts in the city.";
+            outLevel.algoName = "Bridges and Articulation";
+            outLevel.instruction = "Find critical choke point streets and districts in the city.";
             outLevel.referenceValue = 2;
 
             outLevel.graph.addVertex(0, "Vault", 120.0f, 180.0f);
@@ -215,12 +216,12 @@ public:
             outLevel.graph.addEdge(1, 1, 2, 1, 0, false);
         }
         else if (index == 9) {
-            // Level 5.2: Escape Capacity (Edmonds-Karp Max Flow)
+            //Level 5.2
             outLevel.act = 5;
             outLevel.code = "5.2";
             outLevel.title = "Escape Capacity";
-            outLevel.algoName = "Edmonds-Karp";
-            outLevel.instruction = "Maximize escape flow from Vault (0) to Airfield (3).";
+            outLevel.algoName = "Edmonds Karp";
+            outLevel.instruction = "Maximize escape flow from Vault 0 to Airfield 3";
             outLevel.targetVertex = 3;
             outLevel.referenceValue = 5;
 

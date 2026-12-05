@@ -7,7 +7,7 @@
 
 using namespace std;
 
-// City graph (districts aur streets) ko screen par draw karega
+
 class Renderer {
 private:
     float nodeRadius;
@@ -19,7 +19,7 @@ private:
     sf::Color labelColor;
     sf::Color weightColor;
 
-    // Check karega ke edge ID chosenEdges mein hai ya nahi
+    
     bool isEdgeChosen(const SimpleAlgoResult& res, int edgeId) const
     {
         for (int i = 0; i < res.chosenEdgeCount; i++) {
@@ -28,7 +28,7 @@ private:
         return false;
     }
 
-    // Check karega ke vertex ID cutVertices mein hai ya nahi
+    
     bool isCutVertex(const SimpleAlgoResult& res, int vId) const
     {
         for (int i = 0; i < res.cutVertexCount; i++) {
@@ -37,7 +37,7 @@ private:
         return false;
     }
 
-    // Check karega ke vertex ID order mein visited hai ya nahi
+    //Check karega ke vertex ID order mein visited hai ya nahi
     bool isVisitedVertex(const SimpleAlgoResult& res, int vId) const
     {
         for (int i = 0; i < res.orderCount; i++) {
@@ -50,19 +50,19 @@ public:
     Renderer(float radius = 22.0f)
     {
         nodeRadius = radius;
-        neutralNodeColor = sf::Color(60, 72, 92);
-        visitedNodeColor = sf::Color(45, 145, 130);
+        neutralNodeColor = sf::Color::Black;
+        visitedNodeColor = sf::Color::Green;
         cutNodeColor = sf::Color(215, 75, 75);
         edgeColor = sf::Color(150, 165, 185);
         chosenEdgeColor = sf::Color(85, 215, 120);
         labelColor = sf::Color(245, 248, 252);
-        weightColor = sf::Color(245, 205, 90);
+        weightColor = sf::Color::Red;
     }
 
     void drawGraph(sf::RenderWindow& window, const sf::Font& font,
         const Graph& g, const SimpleAlgoResult& res)
     {
-        // 1. Pehle sab streets (edges) draw karega
+        //Pehle sab streets edges draw karega
         for (int i = 0; i < g.edgeCount; i++) {
             const Edge& e = g.edges[i];
             if (e.from < 0 || e.from >= g.vertexCount || e.to < 0 || e.to >= g.vertexCount) {
@@ -86,7 +86,7 @@ public:
             line.setFillColor(lineCol);
             window.draw(line);
 
-            // Edge weight ya capacity midpoint par likhega
+            //Edge weight ya capacity midpoint 
             string tag = "";
             if (e.capacity > 0) {
                 tag = "c:" + to_string(e.capacity);
@@ -101,14 +101,14 @@ public:
             sf::Text wText;
             wText.setFont(font);
             wText.setString(tag);
-            wText.setCharacterSize(13);
+            wText.setCharacterSize(16);
             wText.setFillColor(weightColor);
             wText.setPosition(sf::Vector2f((p1.x + p2.x) * 0.5f - 14.0f,
                 (p1.y + p2.y) * 0.5f - 16.0f));
             window.draw(wText);
         }
 
-        // 2. Ab sab districts (vertices) draw karega
+        //Ab sab districts vertices draw karega
         for (int i = 0; i < g.vertexCount; i++) {
             const Vertex& v = g.vertices[i];
 
@@ -131,7 +131,7 @@ public:
             sf::Text vText;
             vText.setFont(font);
             vText.setString(v.label);
-            vText.setCharacterSize(13);
+            vText.setCharacterSize(15);
             vText.setFillColor(labelColor);
             vText.setPosition(sf::Vector2f(v.x - nodeRadius, v.y + nodeRadius + 4.0f));
             window.draw(vText);

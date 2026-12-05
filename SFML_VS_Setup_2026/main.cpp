@@ -99,6 +99,21 @@ int main()
     sf::RenderWindow window(sf::VideoMode(1000, 600), "Vault Heist: Echoes of the Living Vault");
     window.setFramerateLimit(60);
 
+    sf::Texture backgroundTexture;
+    sf::Sprite background;
+
+    if (backgroundTexture.loadFromFile("assets/backk.png")) {
+        background.setTexture(backgroundTexture);
+
+        background.setScale(
+            1000.0f / backgroundTexture.getSize().x,
+            600.0f / backgroundTexture.getSize().y
+        );
+    }
+    else {
+        cout << "Background not loaded!" << endl;
+    }
+
     UIManager ui;
     Renderer renderer;
     StatePanel statePanel(620.0f, 110.0f, 355.0f, 430.0f);
@@ -193,6 +208,7 @@ int main()
         }
 
         window.clear(sf::Color(16, 20, 28));
+        window.draw(background);
 
         if (ui.getScreenMode() == 0) {
             ui.drawMainMenu(window, font);
