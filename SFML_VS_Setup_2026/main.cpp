@@ -13,7 +13,7 @@
 
 using namespace std;
 
-// Har level ke algorithm ko level index ke hisab se chalayega
+
 static SimpleAlgoResult runLevelAlgorithm(int levelIndex, const LevelInfo& lvl)
 {
     if (levelIndex == 0 || levelIndex == 1) {
@@ -43,7 +43,7 @@ static SimpleAlgoResult runLevelAlgorithm(int levelIndex, const LevelInfo& lvl)
     return GraphAlgorithms::edmondsKarp(lvl.graph, lvl.startVertex, lvl.targetVertex);
 }
 
-// Step mode ke liye full result mein se sirf pehle 'visibleCount' order items dikhayega
+
 static SimpleAlgoResult sliceOrderSteps(const SimpleAlgoResult& fullRes, int visibleCount)
 {
     SimpleAlgoResult partial = fullRes;
@@ -53,7 +53,7 @@ static SimpleAlgoResult sliceOrderSteps(const SimpleAlgoResult& fullRes, int vis
     return partial;
 }
 
-// Level ke mutabiq result validate karega
+
 static bool validateLevelResult(int levelIndex, const LevelInfo& lvl, const SimpleAlgoResult& fullRes)
 {
     if (!fullRes.ok) return false;
@@ -90,13 +90,13 @@ static bool validateLevelResult(int levelIndex, const LevelInfo& lvl, const Simp
 int main()
 {
     sf::Font font;
-    // Option 1: Pehle Windows ke built-in Arial font se load karega, warna assets/arial.ttf try karega
+    
     if (!font.loadFromFile("C:/Windows/Fonts/arial.ttf") && !font.loadFromFile("assets/arial.ttf")) {
         cout << "Font load nahi hua! C:/Windows/Fonts/arial.ttf ya assets/arial.ttf check karein." << endl;
         return 1;
     }
 
-    sf::RenderWindow window(sf::VideoMode(1000, 600), "Vault Heist: Echoes of the Living Vault");
+    sf::RenderWindow window(sf::VideoMode(1000, 600), "Vault Heist 2.0 by Abdullah and Zubair");
     window.setFramerateLimit(60);
 
     sf::Texture backgroundTexture;
@@ -134,13 +134,12 @@ int main()
     lastScore.mistakes = 0;
     lastScore.reason = "";
 
-    // Gameplay screen ke buttons (Run, Step, Restart, Submit/Finish)
+    
     sf::FloatRect runBtn(30.0f, 520.0f, 115.0f, 42.0f);
     sf::FloatRect stepBtn(158.0f, 520.0f, 115.0f, 42.0f);
     sf::FloatRect restartBtn(286.0f, 520.0f, 125.0f, 42.0f);
     sf::FloatRect finishBtn(424.0f, 520.0f, 155.0f, 42.0f);
 
-    // Helper jo naya level load aur reset karega
     auto loadAndResetLevel = [&](int idx) {
         if (!LevelManager::loadLevel(idx, currentLevel)) return;
         currentLevelIdx = idx;
@@ -157,7 +156,7 @@ int main()
                 window.close();
             }
 
-            // SFML 2.x standard syntax: sf::Mouse::Left
+            
             if (event.type == sf::Event::MouseButtonPressed &&
                 event.mouseButton.button == sf::Mouse::Left) {
                 float mx = static_cast<float>(event.mouseButton.x);
@@ -217,21 +216,21 @@ int main()
             ui.drawCampaignMap(window, font);
         }
         else if (ui.getScreenMode() == 2) {
-            // Top mission info bar
-            string headerStr = "[" + currentLevel.code + "] " + currentLevel.title +
-                " (" + currentLevel.algoName + ")  |  Mistakes: " + to_string(mistakes);
+            //Draw the top mission info bar
+            string headerStr = "" + currentLevel.code + " " + currentLevel.title +
+                " (" + currentLevel.algoName + ")    Mistakes: " + to_string(mistakes);
             sf::Text topText;
             topText.setFont(font);
             topText.setString(headerStr);
-            topText.setCharacterSize(17);
-            topText.setFillColor(sf::Color(110, 225, 175));
+            topText.setCharacterSize(22);
+            topText.setFillColor(sf::Color(255, 120, 120));
             topText.setPosition(sf::Vector2f(30.0f, 22.0f));
             window.draw(topText);
 
             sf::Text instText;
             instText.setFont(font);
             instText.setString(currentLevel.instruction);
-            instText.setCharacterSize(14);
+            instText.setCharacterSize(17);
             instText.setFillColor(sf::Color(210, 218, 230));
             instText.setPosition(sf::Vector2f(30.0f, 50.0f));
             window.draw(instText);
@@ -239,27 +238,27 @@ int main()
             renderer.drawGraph(window, font, currentLevel.graph, displayResult);
             statePanel.draw(window, font, currentLevel.graph, displayResult);
 
-            // Control buttons draw karega
+            
             sf::FloatRect btns[4] = { runBtn, stepBtn, restartBtn, finishBtn };
             string labels[4] = { "RUN", "STEP", "RESTART", "COMPLETE" };
             sf::Color cols[4] = {
-                sf::Color(45, 130, 100),
-                sf::Color(55, 95, 145),
-                sf::Color(145, 105, 40),
-                sf::Color(95, 70, 140)
+				sf::Color::Black,
+                sf::Color::Black,
+                sf::Color::Black,
+                sf::Color::Black
             };
             for (int i = 0; i < 4; i++) {
                 sf::RectangleShape b(sf::Vector2f(btns[i].width, btns[i].height));
                 b.setPosition(sf::Vector2f(btns[i].left, btns[i].top));
                 b.setFillColor(cols[i]);
-                b.setOutlineColor(sf::Color(225, 235, 245));
+                b.setOutlineColor(sf::Color(255, 100, 100));
                 b.setOutlineThickness(1.5f);
                 window.draw(b);
 
                 sf::Text t;
                 t.setFont(font);
                 t.setString(labels[i]);
-                t.setCharacterSize(14);
+                t.setCharacterSize(20);
                 t.setFillColor(sf::Color::White);
                 t.setPosition(sf::Vector2f(btns[i].left + 16.0f, btns[i].top + 12.0f));
                 window.draw(t);
