@@ -33,7 +33,7 @@
 
 In this game, **districts are vertices** and **streets are edges**—edge weights represent travel costs, directions represent one-way streets, and capacities represent maximum escape flow. Instead of passively watching animations, the player actively makes algorithmic decisions at every step while monitoring live queues, stacks, distance tables, in-degrees, and residual capacities in the **State Panel**.
 
-> *"Zero STL containers. Built from scratch with custom adjacency lists, Union-Find, independent validation, and pure C++ algorithmic logic."*
+> *"No STL containers (only `std::string`). Built from scratch with custom adjacency lists, Union-Find, independent validation, and pure C++ algorithmic logic."*
 
 ---
 
@@ -99,7 +99,7 @@ The project strictly separates **pure C++ graph algorithms and validation** from
 - **Graph:** Fixed-capacity vertex/edge arrays paired with a custom linked-list adjacency list (`AdjNode*`), supporting both directed and undirected graphs with weights and capacities.
 - **UnionFind:** Disjoint Set Union with path compression and union by rank for Kruskal's MST.
 - **GraphAlgorithms:** Independent implementations of all 10 required algorithms returning structured `SimpleAlgoResult` records.
-- **Validator:** Independent verification of shortest-path sums, MST edge counts/weights, topological ordering invariants, bipartite coloring, and max-flow values.
+- **Validator:** Independent verification of shortest-path sums, MST edge counts/weights, topological ordering invariants, bipartite coloring, and max-flow values. The verdict is shown on the Result screen.
 
 ### 📊 Algorithmic Complexity
 
@@ -118,7 +118,7 @@ The project strictly separates **pure C++ graph algorithms and validation** from
 | **Kahn Topological Sort** | Linear ordering of a DAG; detects directed cycles | \(O(V + E)\) | \(O(V + E)\) |
 | **Bipartite BFS** | Two-coloring of an undirected graph | \(O(V + E)\) | \(O(V + E)\) |
 | **Bridges & Articulation** | Critical edges and vertices via DFS low-link values | \(O(V + E)\) | \(O(V + E)\) |
-| **Edmonds-Karp** | Maximum flow via BFS augmenting paths | \(O(VE^2)\) | \(O(VE^2)\) |
+| **Edmonds-Karp** | Maximum flow via BFS augmenting paths | \(O(V^3E)\) (capacity-matrix BFS) | \(O(VE^2)\) (adjacency-list BFS) |
 
 ---
 
@@ -134,13 +134,14 @@ Vault-Heist-2.0/
 ├── Graph.h / Graph.cpp        # Core vertex, edge, and adjacency-list model
 ├── UnionFind.h                # Disjoint Set Union (path compression + rank)
 ├── GraphAlgorithms.h / .cpp   # All 10 pure C++ graph algorithms
-├── Validator.h                # Independent correctness & invariant checker
+├── Validator.h                # Independent correctness & invariant checker (called by LevelManager at mission end)
 ├── ScoreManager.h             # Heat budget formula and 0–3 star evaluator
 ├── LevelManager.h             # 10 predefined city graphs & interactive level logic
 ├── Renderer.h                 # SFML graph rendering, state colors, and click hitboxes
 ├── StatePanel.h               # Live side panel (queue, stack, distances, MST, flow)
 ├── UIManager.h                 # Main Menu, 5-Act Campaign Map, and Result View
 ├── main.cpp                   # SFML window loop, audio, input routing, and ESC navigation
+├── tests_extended.cpp         # Headless test suite (no SFML): g++ -std=c++17 tests_extended.cpp Graph.cpp GraphAlgorithms.cpp
 └── README.md                  # Project documentation and setup guide
 ```
 
