@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Vault Heist 2.0 Banner](assests/backk.png)
+![Vault Heist 2.0 Banner](SFML_VS_Setup_2026/assests/backk.png)
 
 **An interactive C++ graph-algorithms strategy game powered by custom Adjacency Lists, Shortest Paths, MSTs, Topological Sorting, and Max Flow**
 
