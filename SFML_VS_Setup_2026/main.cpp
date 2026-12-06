@@ -22,7 +22,7 @@ int main()//game start karega
 
     //1. Background music load aur loop par chalayega
     sf::Music bgMusic;
-    if (bgMusic.openFromFile("assets/backk.ogg") || bgMusic.openFromFile("assests/backk.ogg")) {
+    if (bgMusic.openFromFile("assests/backk.ogg")) {
         bgMusic.setLoop(true);
         bgMusic.setVolume(55.0f);
         bgMusic.play();
