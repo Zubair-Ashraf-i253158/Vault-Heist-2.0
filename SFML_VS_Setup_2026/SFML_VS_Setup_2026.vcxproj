@@ -136,6 +136,7 @@
     <ClCompile Include="Graph.cpp" />
     <ClCompile Include="GraphAlgorithms.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="test.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Graph.h" />

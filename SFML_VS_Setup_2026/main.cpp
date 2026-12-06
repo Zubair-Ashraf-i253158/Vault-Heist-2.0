@@ -1,11 +1,7 @@
 #include <iostream>
 #include <string>
 #include <SFML/Graphics.hpp>
-#include "Graph.h"
-#include "UnionFind.h"
-#include "GraphAlgorithms.h"
-#include "Validator.h"
-#include "ScoreManager.h"
+#include <SFML/Audio.hpp>
 #include "LevelManager.h"
 #include "Renderer.h"
 #include "StatePanel.h"
@@ -13,287 +9,128 @@
 
 using namespace std;
 
-
-static SimpleAlgoResult runLevelAlgorithm(int levelIndex, const LevelInfo& lvl)
-{
-    if (levelIndex == 0 || levelIndex == 1) {
-        return GraphAlgorithms::bfs(lvl.graph, lvl.startVertex);
-    }
-    if (levelIndex == 2) {
-        return GraphAlgorithms::dijkstra(lvl.graph, lvl.startVertex);
-    }
-    if (levelIndex == 3) {
-        return GraphAlgorithms::bellmanFord(lvl.graph, lvl.startVertex);
-    }
-    if (levelIndex == 4) {
-        return GraphAlgorithms::kruskal(lvl.graph);
-    }
-    if (levelIndex == 5) {
-        return GraphAlgorithms::prim(lvl.graph, lvl.startVertex);
-    }
-    if (levelIndex == 6) {
-        return GraphAlgorithms::topoSort(lvl.graph);
-    }
-    if (levelIndex == 7) {
-        return GraphAlgorithms::isBipartite(lvl.graph);
-    }
-    if (levelIndex == 8) {
-        return GraphAlgorithms::bridgesAndArticulation(lvl.graph);
-    }
-    return GraphAlgorithms::edmondsKarp(lvl.graph, lvl.startVertex, lvl.targetVertex);
-}
-
-
-static SimpleAlgoResult sliceOrderSteps(const SimpleAlgoResult& fullRes, int visibleCount)
-{
-    SimpleAlgoResult partial = fullRes;
-    if (visibleCount < 0) visibleCount = 0;
-    if (visibleCount > fullRes.orderCount) visibleCount = fullRes.orderCount;
-    partial.orderCount = visibleCount;
-    return partial;
-}
-
-
-static bool validateLevelResult(int levelIndex, const LevelInfo& lvl, const SimpleAlgoResult& fullRes)
-{
-    if (!fullRes.ok) return false;
-
-    if (levelIndex == 2 || levelIndex == 3) {
-        if (lvl.targetVertex >= 0 && lvl.targetVertex < lvl.graph.vertexCount) {
-            ValidationCheck vc = Validator::checkShortestPath(
-                lvl.graph, fullRes, lvl.startVertex, lvl.targetVertex, lvl.referenceValue
-            );
-            return vc.passed;
-        }
-        return true;
-    }
-    if (levelIndex == 4 || levelIndex == 5) {
-        ValidationCheck vc = Validator::checkMST(lvl.graph, fullRes, lvl.referenceValue);
-        return vc.passed;
-    }
-    if (levelIndex == 6) {
-        ValidationCheck vc = Validator::checkTopoOrder(lvl.graph, fullRes);
-        return vc.passed;
-    }
-    if (levelIndex == 7) {
-        ValidationCheck vc = Validator::checkBipartiteColoring(lvl.graph, fullRes);
-        return vc.passed;
-    }
-    if (levelIndex == 9) {
-        ValidationCheck vc = Validator::checkMaxFlow(fullRes, lvl.referenceValue);
-        return vc.passed;
-    }
-
-    return fullRes.orderCount > 0;
-}
-
-int main()
+int main()//game start karega
 {
     sf::Font font;
-    
     if (!font.loadFromFile("C:/Windows/Fonts/arial.ttf") && !font.loadFromFile("assets/arial.ttf")) {
-        cout << "Font load nahi hua! C:/Windows/Fonts/arial.ttf ya assets/arial.ttf check karein." << endl;
+        cout << "Font load nahi hua!" << endl;
         return 1;
     }
 
-    sf::RenderWindow window(sf::VideoMode(1000, 600), "Vault Heist 2.0 by Abdullah and Zubair");
+    sf::RenderWindow window(sf::VideoMode(1000, 600), "Vault Heist 2.0 by Abdullah and Zubair");//game window create karega
     window.setFramerateLimit(60);
 
-    sf::Texture backgroundTexture;
-    sf::Sprite background;
+    //1. Background music load aur loop par chalayega
+    sf::Music bgMusic;
+    if (bgMusic.openFromFile("assets/backk.ogg") || bgMusic.openFromFile("assests/backk.ogg")) {
+        bgMusic.setLoop(true);
+        bgMusic.setVolume(55.0f);
+        bgMusic.play();
+    }
+
+    //2. Menu, campaign aur gameplay ke backgrounds load karega
+    sf::Texture backgroundTexture, campaignTexture, gameTexture;
+    sf::Sprite background, campaignBackground, gameBackground;
 
     if (backgroundTexture.loadFromFile("assests/backk.png")) {
         background.setTexture(backgroundTexture);
-
-        background.setScale(
-            1000.0f / backgroundTexture.getSize().x,
-            600.0f / backgroundTexture.getSize().y
-        );
+        background.setScale(1000.0f / backgroundTexture.getSize().x, 600.0f / backgroundTexture.getSize().y);
     }
-    else {
-        cout << "Background not loaded!" << endl;
+    if (campaignTexture.loadFromFile("assests/Heist.jpg")) {
+        campaignBackground.setTexture(campaignTexture);
+        campaignBackground.setScale(1000.0f / campaignTexture.getSize().x, 600.0f / campaignTexture.getSize().y);
     }
-
-    sf::Texture campaignTexture;
-    sf::Sprite campaignBackground;
-
-    if (!campaignTexture.loadFromFile("assests/Heist.jpg"))
-    {
-        cout << "Campaign background not loaded!" << endl;
+    if (gameTexture.loadFromFile("assests/back1.jpg")) {
+        gameBackground.setTexture(gameTexture);
+        gameBackground.setScale(1000.0f / gameTexture.getSize().x, 600.0f / gameTexture.getSize().y);
     }
-    else
-    {
-        cout << "Campaign background loaded!" << endl;
-    }
-
-    campaignBackground.setTexture(campaignTexture);
-
-    campaignBackground.setScale(
-        1000.0f / campaignTexture.getSize().x,
-        600.0f / campaignTexture.getSize().y
-    );
-
-    sf::Texture gameTexture;
-    sf::Sprite gameBackground;
-
-    if (!gameTexture.loadFromFile("assests/back1.jpg"))
-    {
-        cout << "Game background not loaded!" << endl;
-    }
-    else
-    {
-        cout << "Game background loaded!" << endl;
-    }
-
-    gameBackground.setTexture(gameTexture);
-
-    gameBackground.setScale(
-        1000.0f / gameTexture.getSize().x,
-        600.0f / gameTexture.getSize().y
-    );
 
     UIManager ui;
     Renderer renderer;
     StatePanel statePanel(620.0f, 110.0f, 355.0f, 430.0f);
+    LevelManager levels;//saare 10 levels ka logic aur state handle karega
 
-    int currentLevelIdx = 0;
-    LevelInfo currentLevel;
-    LevelManager::loadLevel(currentLevelIdx, currentLevel);
+    levels.startLevel(0);//starting mein level 1.1 load hoga
 
-    SimpleAlgoResult fullResult = runLevelAlgorithm(currentLevelIdx, currentLevel);
-    SimpleAlgoResult displayResult = fullResult;
-    int stepIndex = fullResult.orderCount;
-    int mistakes = 0;
-    LevelScoreResult lastScore;
-    lastScore.completed = false;
-    lastScore.stars = 0;
-    lastScore.heatUsed = 0;
-    lastScore.heatLimit = 0;
-    lastScore.mistakes = 0;
-    lastScore.reason = "";
-
-    
+    //bottom control buttons ke positions
     sf::FloatRect runBtn(30.0f, 520.0f, 115.0f, 42.0f);
     sf::FloatRect stepBtn(158.0f, 520.0f, 115.0f, 42.0f);
     sf::FloatRect restartBtn(286.0f, 520.0f, 125.0f, 42.0f);
     sf::FloatRect finishBtn(424.0f, 520.0f, 155.0f, 42.0f);
 
-    auto loadAndResetLevel = [&](int idx) {
-        if (!LevelManager::loadLevel(idx, currentLevel)) return;
-        currentLevelIdx = idx;
-        fullResult = runLevelAlgorithm(currentLevelIdx, currentLevel);
-        stepIndex = 0;
-        mistakes = 0;
-        displayResult = sliceOrderSteps(fullResult, stepIndex);
-        };
-
-    while (window.isOpen()) {
+    while (window.isOpen())//jab tak window open hai game chalta rahega
+    {
         sf::Event event;
-        while (window.pollEvent(event)) {
-            if (event.type == sf::Event::Closed) {
+        while (window.pollEvent(event))//window ke events check karega
+        {
+            if (event.type == sf::Event::Closed)//window close hone par
+            {
                 window.close();
             }
+            if (event.type == sf::Event::KeyPressed &&
+                event.key.code == sf::Keyboard::Escape)//ESC dabane par pichli screen par jayega
+            {
+                if (ui.getScreenMode() == 1) {
+                    ui.setScreenMode(0);//Campaign Map se Main Menu par
+                }
+                else if (ui.getScreenMode() == 2 || ui.getScreenMode() == 3) {
+                    ui.setScreenMode(1);//Gameplay ya Result View se Campaign Map par
+                }
+            }
 
-            
             if (event.type == sf::Event::MouseButtonPressed &&
-                event.mouseButton.button == sf::Mouse::Left) {
-                float mx = static_cast<float>(event.mouseButton.x);
-                float my = static_cast<float>(event.mouseButton.y);
+                event.mouseButton.button == sf::Mouse::Left)//mouse left click handle karega
+            {
+                float mx = (float)event.mouseButton.x;
+                float my = (float)event.mouseButton.y;
 
                 int prevMode = ui.getScreenMode();
-                int pickedLevel = ui.handleClick(mx, my, window, currentLevelIdx);
+                int pickedLevel = ui.handleClick(mx, my, window, levels.currentLevelIdx);
 
-                if (pickedLevel != -1) {
-                    loadAndResetLevel(pickedLevel);
+                if (pickedLevel != -1)//campaign map ya result screen se level select hone par
+                {
+                    levels.startLevel(pickedLevel);
                 }
-                else if (prevMode == 2 && ui.getScreenMode() == 2) {
+                else if (prevMode == 2 && ui.getScreenMode() == 2)//gameplay screen ke clicks
+                {
                     sf::Vector2f pt(mx, my);
 
-                    if (runBtn.contains(pt)) {
-                        stepIndex = fullResult.orderCount;
-                        displayResult = fullResult;
-                    }
-                    else if (stepBtn.contains(pt)) {
-                        if (stepIndex < fullResult.orderCount) {
-                            stepIndex++;
-                        }
-                        else {
-                            mistakes++;
-                        }
-                        displayResult = sliceOrderSteps(fullResult, stepIndex);
-                    }
-                    else if (restartBtn.contains(pt)) {
-                        loadAndResetLevel(currentLevelIdx);
-                    }
-                    else if (finishBtn.contains(pt)) {
-                        bool isValid = validateLevelResult(currentLevelIdx, currentLevel, fullResult);
-                        if (currentLevel.isRouteLevel) {
-                            int budget = ScoreManager::computeRouteHeatBudget(currentLevel.referenceValue);
-                            int cost = (fullResult.resultValue > 0) ? fullResult.resultValue : currentLevel.referenceValue;
-                            lastScore = ScoreManager::evaluateRouteLevel(
-                                isValid, cost, currentLevel.referenceValue, mistakes, budget
-                            );
-                        }
-                        else {
-                            lastScore = ScoreManager::evaluateNonRouteLevel(isValid, mistakes, 3);
-                        }
-                        ui.recordLevelResult(currentLevelIdx, lastScore);
+                    if (runBtn.contains(pt)) levels.handleRun();//poora algorithm run karega
+                    else if (stepBtn.contains(pt)) levels.handleStep();//ek step aage badhayega
+                    else if (restartBtn.contains(pt)) levels.startLevel(levels.currentLevelIdx);//level restart karega
+                    else if (finishBtn.contains(pt)) levels.finishNow();//manually complete check karega
+                    else levels.handleBoardClick(mx, my, renderer);//graph nodes aur level buttons handle karega
+
+                    //auto-complete ya auto-fail hone par direct result screen kholega
+                    if (levels.levelWon || levels.levelLost) {
+                        ui.recordLevelResult(levels.currentLevelIdx, levels.lastScore);
                         ui.setScreenMode(3);
                     }
                 }
             }
         }
 
-        window.clear(sf::Color(16, 20, 28));
-        
+        window.clear(sf::Color(16, 20, 28));//screen clear karega
+
         if (ui.getScreenMode() == 0) {
             window.draw(background);
-            ui.drawMainMenu(window, font);
-            
-
+            ui.drawMainMenu(window, font);//main menu draw
         }
         else if (ui.getScreenMode() == 1) {
             window.draw(campaignBackground);
-            ui.drawCampaignMap(window, font);
-            
+            ui.drawCampaignMap(window, font);//campaign map draw
         }
         else if (ui.getScreenMode() == 2) {
-            //Draw the top mission info bar
             window.draw(gameBackground);
-            string headerStr = "" + currentLevel.code + " " + currentLevel.title +
-                " (" + currentLevel.algoName + ")    Mistakes: " + to_string(mistakes);
-            sf::Text topText;
-            topText.setFont(font);
-            topText.setString(headerStr);
-            topText.setCharacterSize(22);
-            topText.setFillColor(sf::Color(255, 120, 120));
-            topText.setPosition(sf::Vector2f(30.0f, 22.0f));
-            window.draw(topText);
+            levels.drawGameplay(window, font, renderer, statePanel);//active level ka graph aur HUD draw
 
-            sf::Text instText;
-            instText.setFont(font);
-            instText.setString(currentLevel.instruction);
-            instText.setCharacterSize(17);
-            instText.setFillColor(sf::Color(210, 218, 230));
-            instText.setPosition(sf::Vector2f(30.0f, 50.0f));
-            window.draw(instText);
-
-            renderer.drawGraph(window, font, currentLevel.graph, displayResult);
-            statePanel.draw(window, font, currentLevel.graph, displayResult);
-
-            
+            //bottom buttons (RUN, STEP, RESTART, COMPLETE) draw karega
             sf::FloatRect btns[4] = { runBtn, stepBtn, restartBtn, finishBtn };
             string labels[4] = { "RUN", "STEP", "RESTART", "COMPLETE" };
-            sf::Color cols[4] = {
-				sf::Color::Black,
-                sf::Color::Black,
-                sf::Color::Black,
-                sf::Color::Black
-            };
             for (int i = 0; i < 4; i++) {
                 sf::RectangleShape b(sf::Vector2f(btns[i].width, btns[i].height));
                 b.setPosition(sf::Vector2f(btns[i].left, btns[i].top));
-                b.setFillColor(cols[i]);
+                b.setFillColor(sf::Color::Black);
                 b.setOutlineColor(sf::Color(255, 100, 100));
                 b.setOutlineThickness(1.5f);
                 window.draw(b);
@@ -303,15 +140,15 @@ int main()
                 t.setString(labels[i]);
                 t.setCharacterSize(20);
                 t.setFillColor(sf::Color::White);
-                t.setPosition(sf::Vector2f(btns[i].left + 16.0f, btns[i].top + 12.0f));
+                t.setPosition(sf::Vector2f(btns[i].left + 16.0f, btns[i].top + 10.0f));
                 window.draw(t);
             }
         }
         else if (ui.getScreenMode() == 3) {
-            ui.drawResultView(window, font, currentLevel, lastScore, fullResult.message);
+            ui.drawResultView(window, font, levels.currentLevel, levels.lastScore, levels.getResultMessage());//result screen show
         }
 
-        window.display();
+        window.display();//frame screen par show karega
     }
 
     return 0;

@@ -122,4 +122,25 @@ public:
         bodyText.setPosition(sf::Vector2f(position.x + 14.0f, position.y + 44.0f));
         window.draw(bodyText);
     }
+    void drawCustom(sf::RenderWindow& window, const sf::Font& font,
+        const string& title, const string& body)//Act 1 ki live state panel par show karega
+    {
+        window.draw(panelBox);
+
+        sf::Text titleText;
+        titleText.setFont(font);
+        titleText.setString(title);
+        titleText.setCharacterSize(20);
+        titleText.setFillColor(sf::Color(255, 100, 100));
+        titleText.setPosition(sf::Vector2f(position.x + 14.0f, position.y + 12.0f));
+        window.draw(titleText);
+
+        sf::Text bodyText;
+        bodyText.setFont(font);
+        bodyText.setString(body);
+        bodyText.setCharacterSize(16);
+        bodyText.setFillColor(textColor);
+        bodyText.setPosition(sf::Vector2f(position.x + 14.0f, position.y + 44.0f));
+        window.draw(bodyText);
+    }
 };
